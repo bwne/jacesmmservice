@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jace's Middleman Service | Trusted Roblox Middleman Discord</title>
+<meta name="description" content="Jace's Roblox Middleman Service - trusted Discord middlemen for Murder Mystery 2 (MM2), Adopt Me, Steal a Brainrot (SAB), cross-trades and Robux trades.">
+<meta name="theme-color" content="#0b0d14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d14;
+  --card:#14171f;
+  --card-2:#1b1f2a;
+  --line:rgba(255,255,255,.08);
+  --text:#e8ebf5;
+  --muted:#9aa3b8;
+  --neon:#1ea7ff;
+  --neon-2:#00e1ff;
+  --brand:#6366f1;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ---------- Ambient background (transform-only, cheap) ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:radial-gradient(1200px 600px at 50% -10%,#16213f 0%,transparent 60%),var(--bg)}
+.orb{position:absolute;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(30,167,255,.22) 0%,transparent 68%);
+  will-change:transform;animation:float 18s ease-in-out infinite}
+.orb.o1{top:18%;left:-160px}
+.orb.o2{bottom:-120px;right:-140px;background:radial-gradient(circle,rgba(99,102,241,.22) 0%,transparent 68%);animation-duration:23s;animation-delay:-6s}
+.grid{position:absolute;inset:0;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 20%,#000 0%,transparent 70%);
+          mask-image:radial-gradient(ellipse at 50% 20%,#000 0%,transparent 70%)}
+@keyframes float{
+  0%,100%{transform:translate3d(0,0,0)}
+  50%{transform:translate3d(60px,-50px,0)}
+}
+
+/* ---------- Header ---------- */
+header{
+  position:relative;overflow:hidden;text-align:center;
+  padding:48px 20px 42px;
+  background:linear-gradient(120deg,#16358f 0%,#3b4fc4 50%,#6366f1 100%);
+  border-radius:0 0 28px 28px;
+  box-shadow:0 10px 40px rgba(30,167,255,.18);
+}
+header::before{ /* moving shine */
+  content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);
+  transform:skewX(-20deg);will-change:transform;animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(0) skewX(-20deg)}60%,100%{transform:translateX(480%) skewX(-20deg)}}
+header h1{position:relative;font-size:clamp(1.9rem,5vw,3rem);font-weight:800;letter-spacing:-.5px;
+  text-shadow:0 4px 24px rgba(0,0,0,.35)}
+header h1 span{background:linear-gradient(90deg,#fff,#bfe6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{position:relative;max-width:640px;margin:12px auto 0;color:rgba(255,255,255,.88);font-size:clamp(.92rem,2.4vw,1.05rem)}
+
+/* ---------- Main card ---------- */
+main{max-width:960px;margin:-18px auto 0;padding:0 16px 56px;position:relative}
+.panel{
+  --mx:50%;--my:0%;
+  position:relative;margin-top:34px;padding:28px 22px 34px;border-radius:22px;
+  background:radial-gradient(500px circle at var(--mx) var(--my),rgba(30,167,255,.09),transparent 60%),var(--card);
+  border:1px solid var(--line);
+  box-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+/* ---------- Server pills ---------- */
+.servers{display:grid;grid-template-columns:1fr 1.45fr 1fr;gap:16px;align-items:start}
+.srv{display:flex;flex-direction:column;align-items:center;gap:10px}
+.pill{
+  position:relative;width:100%;display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:16px 18px;border-radius:999px;text-decoration:none;color:#fff;
+  background:var(--card-2);border:1px solid rgba(255,255,255,.1);
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+}
+.pill:hover{transform:translateY(-3px);border-color:rgba(30,167,255,.6);background:#212737}
+.pill svg{width:26px;height:26px;flex:none;fill:#fff}
+.pill .t{display:flex;flex-direction:column;line-height:1.25;text-align:left;min-width:0}
+.pill .n{font-weight:700;font-size:.98rem}
+.pill .i{font-size:.62rem;color:var(--muted);letter-spacing:.2px;word-break:break-all}
+.srv.main .pill{
+  padding:20px 22px;background:linear-gradient(135deg,#4c63d6,#5b73ea);border-color:rgba(120,190,255,.9);
+}
+.srv.main .pill:hover{background:linear-gradient(135deg,#5870e6,#6a82f5)}
+.srv.main .pill .n{font-size:1.08rem}
+.srv.main .pill .i{color:rgba(255,255,255,.75)}
+.srv.main .pill::after{ /* neon glow pulse (opacity only = smooth on mobile) */
+  content:"";position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 2px rgba(30,167,255,.9),0 0 26px 4px rgba(30,167,255,.65),0 0 60px 8px rgba(0,225,255,.25);
+  animation:pulse 2.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.btn{
+  display:inline-flex;align-items:center;gap:6px;cursor:pointer;
+  font:600 .72rem 'Poppins',sans-serif;color:#fff;
+  padding:7px 12px;border-radius:9px;background:#0f1218;border:1px solid rgba(255,255,255,.14);
+  transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn:hover{border-color:var(--neon);background:#131a26;box-shadow:0 0 14px rgba(30,167,255,.35);transform:translateY(-1px)}
+.btn:active{transform:scale(.95)}
+.btn.ok{border-color:#2ee6a0;color:#2ee6a0}
+
+/* ---------- Accordions ---------- */
+.acc{margin-top:26px;display:flex;flex-direction:column;gap:12px;align-items:center}
+details{width:min(100%,560px);border-radius:14px;background:rgba(255,255,255,.025);border:1px solid var(--line);transition:border-color .25s}
+details[open]{border-color:rgba(30,167,255,.4)}
+summary{list-style:none;cursor:pointer;text-align:center;font-weight:700;font-size:1.05rem;padding:12px 16px;position:relative;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--neon);border-bottom:2px solid var(--neon);transform:translateY(-70%) rotate(45deg);transition:transform .25s}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+.dbody{padding:2px 18px 16px;text-align:center;color:var(--muted);font-size:.88rem}
+
+/* ---------- About ---------- */
+.about{margin-top:44px;text-align:center}
+.about h2{font-size:clamp(1.5rem,4.2vw,2.1rem);font-weight:800;
+  background:linear-gradient(90deg,#6f86ff,#3fc2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.about p{margin:18px auto 0;max-width:780px;color:#aab2c5;font-size:.95rem}
+.about p + p{margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px}
+.tag{font-size:.75rem;font-weight:600;padding:6px 14px;border-radius:999px;color:#cfe9ff;background:rgba(30,167,255,.1);border:1px solid rgba(30,167,255,.3)}
+
+footer{text-align:center;color:#6b7388;font-size:.78rem;padding:0 16px 32px}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:60;
+  padding:10px 18px;border-radius:12px;font-size:.85rem;font-weight:600;color:#fff;
+  background:#0f1722;border:1px solid var(--neon);box-shadow:0 0 22px rgba(30,167,255,.45);
+  transition:opacity .25s,transform .25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Reveal on scroll ---------- */
+.rv{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- Neon crosshair (desktop / mouse only) ---------- */
+.xh{display:none}
+@media (hover:hover) and (pointer:fine){
+  html.has-xh,html.has-xh *{cursor:none!important}
+  .xh{display:block;position:fixed;top:0;left:0;width:0;height:0;z-index:9999;pointer-events:none;will-change:transform}
+  .xh i{position:absolute;background:var(--neon-2);border-radius:2px;
+    box-shadow:0 0 6px var(--neon),0 0 14px var(--neon),0 0 26px rgba(30,167,255,.7);
+    transition:transform .2s ease,opacity .2s ease}
+  .xh .l,.xh .r{height:2px;width:11px;top:-1px}
+  .xh .u,.xh .d{width:2px;height:11px;left:-1px}
+  .xh .l{left:-21px}.xh .r{left:10px}
+  .xh .u{top:-21px}.xh .d{top:10px}
+  .xh .dot{width:4px;height:4px;left:-2px;top:-2px;border-radius:50%;background:#fff}
+  .xh.hover .l{transform:translateX(6px)}.xh.hover .r{transform:translateX(-6px)}
+  .xh.hover .u{transform:translateY(6px)}.xh.hover .d{transform:translateY(-6px)}
+  .xh.down .l{transform:translateX(9px)}.xh.down .r{transform:translateX(-9px)}
+  .xh.down .u{transform:translateY(9px)}.xh.down .d{transform:translateY(-9px)}
+  .xh.hide{opacity:0}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:820px){
+  .servers{grid-template-columns:1fr;gap:22px}
+  .srv.main{order:-1}
+  .orb{width:340px;height:340px}
+  header{padding:40px 16px 36px;border-radius:0 0 22px 22px}
+  .panel{padding:22px 14px 28px}
+  .pill{justify-content:flex-start;padding:14px 18px}
+  .srv.main .pill{padding:16px 20px}
+}
+/* lighter effects on phones */
+@media (max-width:820px),(hover:none){
+  .grid{display:none}
+  header::before{animation:none;display:none}
+  .orb.o2{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div></div>
+
+<header>
+  <h1><span>Jace's Middleman Service</span></h1>
+  <p>Secure Roblox transaction middleman services through Discord. Facilitating safe cross-trades between traders with both free and for a fee.</p>
+</header>
+
+<main>
+  <section class="panel" id="panel">
+    <div class="servers">
+
+      <!-- Market -->
+      <div class="srv rv" style="--d:.05s">
+        <a class="pill" href="https://discord.gg/FBzxyg82PD" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+          <span class="t"><span class="n">Jace's Market</span><span class="i">ID: 1347054130694197248</span></span>
+        </a>
+        <div class="acts">
+          <button class="btn" data-copy="https://discord.gg/FBzxyg82PD" data-msg="Invite copied!"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy Invite</button>
+          <button class="btn" data-copy="1347054130694197248" data-msg="Server ID copied!"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg>Copy ID</button>
+        </div>
+      </div>
+
+      <!-- Main MM -->
+      <div class="srv main rv" style="--d:.12s">
+        <a class="pill" href="https://discord.gg/jy8bCapyPE" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+          <span class="t"><span class="n">Jace's MM Service (Auto &amp; Manual)</span><span class="i">ID: 1473993653415313522</span></span>
+        </a>
+        <div class="acts">
+          <button class="btn" data-copy="https://discord.gg/jy8bCapyPE" data-msg="Invite copied!"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy Invite</button>
+          <button class="btn" data-copy="1473993653415313522" data-msg="Server ID copied!"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg>Copy ID</button>
+        </div>
+      </div>
+
+      <!-- JMS 2 -->
+      <div class="srv rv" style="--d:.19s">
+        <a class="pill" href="https://discord.gg/QPWrDEYfxQ" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
+          <span class="t"><span class="n">JMS 2 (Auto)</span><span class="i">ID: 1484280260064186460</span></span>
+        </a>
+        <div class="acts">
+          <button class="btn" data-copy="https://discord.gg/QPWrDEYfxQ" data-msg="Invite copied!"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>Copy Invite</button>
+          <button class="btn" data-copy="1484280260064186460" data-msg="Server ID copied!"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14M10 3 8 21M16 3l-2 18"/></svg>Copy ID</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc rv" style="--d:.25s">
+      <details>
+        <summary>Admins</summary>
+        <div class="dbody"><!-- Add your admin names here --> Meet our admin team inside the Discord server.</div>
+      </details>
+      <details>
+        <summary>Trusted Roblox Middlemen</summary>
+        <div class="dbody"><!-- Add your middlemen names here --> Our verified middlemen are listed inside the Discord server.</div>
+      </details>
+    </div>
+
+    <section class="about rv" style="--d:.3s">
+      <h2>Trusted Roblox Middleman Discord</h2>
+      <p>Jace's Roblox Middleman Service is a trusted Discord-based middleman service designed to protect traders from scams. We provide secure middleman services for Murder Mystery 2 (MM2), Adopt Me, Steal a Brainrot (SAB), cross-trading, Robux, and other Roblox trades.</p>
+      <p>Our experienced Roblox middlemen safely hold items during trades to ensure fair and scam-free transactions. Whether you need a Murder Mystery 2 (MM2) middleman, an Adopt Me middleman, a Steal a Brainrot (SAB) middleman, or a verified Roblox middleman Discord, our team is here to help.</p>
+      <p>Trades are coordinated through our Discord ticket system, allowing both parties to communicate clearly while a middleman manages the exchange from start to finish.</p>
+      <div class="tags">
+        <span class="tag">MM2</span><span class="tag">Adopt Me</span><span class="tag">Steal a Brainrot</span><span class="tag">Cross-Trades</span><span class="tag">Robux</span><span class="tag">Auto &amp; Manual MM</span>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer>&copy; <span id="yr"></span> Jace's Middleman Service. Not affiliated with Roblox Corporation or Discord Inc.</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Neon crosshair -->
+<div class="xh hide" id="xh" aria-hidden="true"><i class="l"></i><i class="r"></i><i class="u"></i><i class="d"></i><i class="dot"></i></div>
+
+<script>
+(function(){
+  'use strict';
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---- Copy buttons + toast ---- */
+  var toast = document.getElementById('toast'), tt;
+  function showToast(m){
+    toast.textContent = m; toast.classList.add('show');
+    clearTimeout(tt); tt = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+  }
+  function fallbackCopy(text){
+    var a = document.createElement('textarea');
+    a.value = text; a.style.position = 'fixed'; a.style.opacity = '0';
+    document.body.appendChild(a); a.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a);
+  }
+  document.querySelectorAll('.btn[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var text = b.getAttribute('data-copy');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
+      } else { fallbackCopy(text); }
+      b.classList.add('ok'); setTimeout(function(){ b.classList.remove('ok'); }, 1200);
+      showToast(b.getAttribute('data-msg') || 'Copied!');
+    });
+  });
+
+  /* ---- Scroll reveal ---- */
+  var items = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    items.forEach(function(el){ io.observe(el); });
+  } else { items.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* ---- Crosshair + panel spotlight (mouse devices only) ---- */
+  var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(!fine) return;
+
+  var xh = document.getElementById('xh'), panel = document.getElementById('panel');
+  var x = 0, y = 0, ticking = false, shown = false;
+  document.documentElement.classList.add('has-xh');
+
+  function frame(){
+    xh.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    var r = panel.getBoundingClientRect();
+    panel.style.setProperty('--mx', (x - r.left) + 'px');
+    panel.style.setProperty('--my', (y - r.top) + 'px');
+    ticking = false;
+  }
+  window.addEventListener('pointermove', function(e){
+    x = e.clientX; y = e.clientY;
+    if(!shown){ shown = true; xh.classList.remove('hide'); }
+    if(!ticking){ ticking = true; requestAnimationFrame(frame); }
+    xh.classList.toggle('hover', !!e.target.closest('a,button,summary'));
+  }, {passive:true});
+  window.addEventListener('pointerdown', function(){ xh.classList.add('down'); });
+  window.addEventListener('pointerup', function(){ xh.classList.remove('down'); });
+  document.addEventListener('mouseleave', function(){ xh.classList.add('hide'); shown = false; });
+})();
+</script>
+</body>
+</html>
